@@ -1,0 +1,740 @@
+@import "tailwindcss/base";
+@import "tailwindcss/components";
+@import "tailwindcss/utilities";
+
+/* ============================================
+   TEMA STAȚII INFOTRAFIC - MAGAZIN ELECTRONICE
+   Design modern, impact vizual, ușor de utilizat
+   ============================================ */
+
+:root {
+  /* Clay Theme Variables */
+  --bg-clay: #f2f5f7;
+  --text-primary: #2d3748;
+  --text-secondary: #718096;
+
+  /* Shadows */
+  --shadow-clay: 8px 8px 16px #d1d9e6, -8px -8px 16px #ffffff;
+  --shadow-clay-hover: 12px 12px 20px #d1d9e6, -12px -12px 20px #ffffff;
+  --shadow-inner: inset 5px 5px 10px #d1d9e6, inset -5px -5px 10px #ffffff;
+}
+
+/* Body base styles */
+body {
+  background-color: var(--bg-clay);
+  color: var(--text-primary);
+  font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+}
+
+@layer components {
+  .content-container {
+    @apply max-w-[1440px] w-full mx-auto px-4 small:px-6;
+  }
+
+  /* Clay Button Primary */
+  .btn-primary {
+    @apply px-6 py-3 bg-clay-bg text-clay-text-primary font-semibold rounded-2xl shadow-clay-button hover:shadow-clay-card hover:-translate-y-0.5 active:shadow-clay-button-active active:translate-y-0 transition-all duration-300 ease-in-out focus:outline-none focus:ring-2 focus:ring-accent-400;
+  }
+
+  /* Clay Button Secondary */
+  .btn-secondary {
+    @apply px-6 py-3 bg-white text-clay-text-primary font-semibold rounded-2xl shadow-clay-button hover:shadow-clay-card active:shadow-clay-button-active transition-all duration-300 ease-in-out;
+  }
+
+  /* Premium Glass Panel */
+  .glass-panel {
+    @apply bg-white/60 backdrop-blur-xl border border-white/40 shadow-glass-float rounded-3xl;
+  }
+
+  .glass-panel-light {
+    @apply bg-white/80 backdrop-blur-md border border-white/50 shadow-lg rounded-2xl;
+  }
+
+  /* Clay Card */
+  .product-card {
+    @apply bg-clay-card rounded-[32px] overflow-hidden shadow-clay-card border-none text-clay-text-primary transition-all duration-500 ease-in-out hover:-translate-y-2 hover:shadow-xl;
+  }
+
+  /* Badge-uri */
+  .badge {
+    @apply px-3 py-1 text-xs font-bold uppercase rounded-full shadow-inner;
+  }
+
+  .badge-sale {
+    @apply bg-red-100 text-red-600;
+  }
+
+  .badge-new {
+    @apply bg-purple-100 text-purple-600;
+  }
+
+  /* Inputs */
+  .input-dark {
+    @apply w-full px-4 py-3 bg-clay-bg border-none rounded-2xl text-clay-text-primary placeholder-clay-text-secondary shadow-inner focus:outline-none focus:ring-2 focus:ring-accent-200 transition-all duration-300;
+  }
+
+  /* Header Clay */
+  .header-clay {
+    @apply bg-white/70 backdrop-blur-xl border-b border-white/40 shadow-sm;
+  }
+
+  /* Footer */
+  .footer-dark {
+    @apply bg-clay-bg border-t border-clay-border text-clay-text-secondary;
+  }
+
+  /* Navigation */
+  .nav-link {
+    @apply text-clay-text-secondary hover:text-clay-text-primary transition-colors duration-300 font-medium;
+  }
+
+  /* Typography Utilities */
+  .text-xsmall-regular {
+    @apply text-[10px] leading-4 font-normal;
+  }
+
+  .text-small-regular {
+    @apply text-xs leading-5 font-normal;
+  }
+
+  .text-small-semi {
+    @apply text-xs leading-5 font-semibold;
+  }
+
+  .text-base-regular {
+    @apply text-sm leading-6 font-normal;
+  }
+
+  .text-base-semi {
+    @apply text-sm leading-6 font-semibold;
+  }
+
+  .text-large-regular {
+    @apply text-base leading-6 font-normal;
+  }
+
+  .text-large-semi {
+    @apply text-base leading-6 font-semibold;
+  }
+
+  .text-xl-regular {
+    @apply text-2xl leading-[36px] font-normal;
+  }
+
+  .text-xl-semi {
+    @apply text-2xl leading-[36px] font-semibold;
+  }
+
+  .text-2xl-regular {
+    @apply text-[30px] leading-[48px] font-normal;
+  }
+
+  .text-2xl-semi {
+    @apply text-[30px] leading-[48px] font-semibold;
+  }
+
+  .text-3xl-regular {
+    @apply text-[32px] leading-[44px] font-normal;
+  }
+
+  .text-3xl-semi {
+    @apply text-[32px] leading-[44px] font-semibold;
+  }
+}
+
+/* Custom scrollbar for light theme */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-50;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-gray-300 rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-gray-400;
+}
+
+/* Radio signal animation for hero */
+@keyframes radio-signal {
+
+  0%,
+  100% {
+    transform: scale(1);
+    opacity: 0.5;
+  }
+
+  50% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+}
+
+.radio-signal {
+  animation: radio-signal 2s ease-in-out infinite;
+}
+
+/* UI Overrides - Light Theme */
+[class*="bg-ui-bg"],
+.bg-ui-bg-base,
+.bg-ui-bg-subtle,
+.bg-ui-bg-field,
+.bg-ui-bg-field-hover {
+  background-color: #ffffff !important;
+}
+
+/* Override UI text colors */
+.text-ui-fg-base,
+.text-ui-fg-subtle,
+.text-ui-fg-muted {
+  color: #2d3748 !important;
+}
+
+/* Override UI borders */
+.border-ui-border-base,
+.border-ui-border-strong {
+  border-color: #e2e8f0 !important;
+}
+
+/* Override UI Container component */
+[data-slot="container"],
+div[class*="rounded"][class*="bg-ui"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+/* Stripe card input light theme */
+.StripeElement {
+  background-color: #ffffff !important;
+  border: 1px solid #e2e8f0 !important;
+  padding: 12px !important;
+  border-radius: 8px !important;
+}
+
+.StripeElement--focus {
+  border-color: #3b82f6 !important;
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.2) !important;
+}
+
+/* Radio buttons in checkout */
+[data-headlessui-state] {
+  background-color: transparent !important;
+}
+
+/* Payment container overrides */
+.border-ui-border-interactive {
+  border-color: #3b82f6 !important;
+}
+
+/* Headless UI radio options */
+[role="radio"] {
+  background-color: #ffffff !important;
+  border-color: #e2e8f0 !important;
+}
+
+[role="radio"][data-checked="true"],
+[role="radio"][aria-checked="true"] {
+  border-color: #3b82f6 !important;
+}
+
+/* Specs Description Tables */
+.specs-description table.specs-table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 1.5rem;
+}
+
+.specs-description table.specs-table tr {
+  border-bottom: 1px solid rgba(0, 0, 0, 0.05);
+}
+
+.specs-description table.specs-table tr:hover {
+  background: rgba(0, 0, 0, 0.02);
+}
+
+.specs-description table.specs-table td {
+  padding: 0.75rem 1rem;
+}
+
+.specs-description table.specs-table td:first-child {
+  color: rgba(0, 0, 0, 0.4);
+  width: 40%;
+}
+
+.specs-description table.specs-table td:last-child {
+  color: #1a202c;
+  font-weight: 500;
+}
+
+.specs-description h3 {
+  color: #1a202c;
+  font-size: 1.1rem;
+  margin-top: 1.5rem;
+  margin-bottom: 0.75rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 2px solid rgba(59, 130, 246, 0.2);
+}
+
+/* ============================================
+   AI CHATBOX — 3D Glassmorphism Theme
+   ============================================ */
+
+/* ── Keyframes ──────────────────────────────── */
+@keyframes chatSlideUp {
+  0% {
+    opacity: 0;
+    transform: translateY(20px) scale(0.95);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes chatBubblePulse {
+
+  0%,
+  100% {
+    box-shadow:
+      0 0 0 0 rgba(99, 102, 241, 0.5),
+      0 8px 24px rgba(99, 102, 241, 0.3);
+  }
+
+  50% {
+    box-shadow:
+      0 0 0 12px rgba(99, 102, 241, 0),
+      0 8px 32px rgba(99, 102, 241, 0.4);
+  }
+}
+
+@keyframes chatBubbleRing {
+  0% {
+    transform: scale(1);
+    opacity: 0.6;
+  }
+
+  100% {
+    transform: scale(1.8);
+    opacity: 0;
+  }
+}
+
+@keyframes typingBounce {
+
+  0%,
+  60%,
+  100% {
+    transform: translateY(0);
+    opacity: 0.4;
+  }
+
+  30% {
+    transform: translateY(-6px);
+    opacity: 1;
+  }
+}
+
+@keyframes msgFadeIn {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ── Floating Chat Bubble ───────────────────── */
+.ai-chat-bubble {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 9999;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  box-shadow:
+    0 8px 24px rgba(99, 102, 241, 0.35),
+    0 4px 8px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  animation: chatBubblePulse 3s ease-in-out infinite;
+  transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.ai-chat-bubble:hover {
+  transform: scale(1.1);
+}
+
+.ai-chat-bubble:active {
+  transform: scale(0.95);
+}
+
+.ai-chat-bubble-ring {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 2px solid rgba(99, 102, 241, 0.5);
+  animation: chatBubbleRing 2s ease-out infinite;
+  pointer-events: none;
+}
+
+/* ── Chat Panel ─────────────────────────────── */
+.ai-chat-panel {
+  position: fixed;
+  bottom: 96px;
+  right: 24px;
+  z-index: 9998;
+  width: 400px;
+  max-width: calc(100vw - 32px);
+  height: 560px;
+  max-height: calc(100vh - 140px);
+  display: flex;
+  flex-direction: column;
+  border-radius: 24px;
+  overflow: hidden;
+  animation: chatSlideUp 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+
+  /* 3D Glass Effect */
+  background: rgba(255, 255, 255, 0.75);
+  backdrop-filter: blur(24px) saturate(180%);
+  -webkit-backdrop-filter: blur(24px) saturate(180%);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  box-shadow:
+    0 24px 48px rgba(0, 0, 0, 0.12),
+    0 8px 16px rgba(0, 0, 0, 0.06),
+    0 0 0 1px rgba(255, 255, 255, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.6);
+}
+
+/* ── Header ─────────────────────────────────── */
+.ai-chat-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px 20px;
+  background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+  flex-shrink: 0;
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.2);
+}
+
+.ai-chat-avatar {
+  width: 36px;
+  height: 36px;
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.2);
+  backdrop-filter: blur(8px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+/* ── Messages Area ──────────────────────────── */
+.ai-chat-messages {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  scroll-behavior: smooth;
+
+  /* Custom scrollbar */
+  scrollbar-width: thin;
+  scrollbar-color: rgba(0, 0, 0, 0.12) transparent;
+}
+
+.ai-chat-messages::-webkit-scrollbar {
+  width: 4px;
+}
+
+.ai-chat-messages::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ai-chat-messages::-webkit-scrollbar-thumb {
+  background: rgba(0, 0, 0, 0.12);
+  border-radius: 4px;
+}
+
+/* ── Message Bubbles ────────────────────────── */
+.ai-chat-msg {
+  display: flex;
+  flex-direction: column;
+  animation: msgFadeIn 0.3s ease-out;
+}
+
+.ai-chat-msg-user {
+  align-items: flex-end;
+}
+
+.ai-chat-msg-ai {
+  align-items: flex-start;
+}
+
+.ai-chat-msg-bubble {
+  max-width: 85%;
+  padding: 12px 16px;
+  font-size: 13px;
+  line-height: 1.5;
+  word-break: break-word;
+}
+
+.ai-chat-msg-bubble-user {
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  color: #fff;
+  border-radius: 20px 20px 6px 20px;
+  box-shadow:
+    0 4px 12px rgba(99, 102, 241, 0.25),
+    inset 0 1px 0 rgba(255, 255, 255, 0.15);
+}
+
+.ai-chat-msg-bubble-ai {
+  background: rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(8px);
+  color: #2d3748;
+  border-radius: 20px 20px 20px 6px;
+  border: 1px solid rgba(0, 0, 0, 0.05);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.8);
+}
+
+/* ── Product Cards ──────────────────────────── */
+.ai-chat-products {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  margin-top: 8px;
+  max-width: 85%;
+}
+
+.ai-chat-product-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 12px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(0, 0, 0, 0.06);
+  box-shadow:
+    0 2px 8px rgba(0, 0, 0, 0.04),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  text-decoration: none;
+  transition: all 0.25s ease;
+  cursor: pointer;
+}
+
+.ai-chat-product-card:hover {
+  transform: translateY(-1px);
+  box-shadow:
+    0 4px 16px rgba(99, 102, 241, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.9);
+  border-color: rgba(99, 102, 241, 0.2);
+}
+
+.ai-chat-product-img {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  object-fit: cover;
+  flex-shrink: 0;
+  background: #f2f5f7;
+}
+
+.ai-chat-product-img-placeholder {
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #f0f0f5, #e8e8f0);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  color: #a0aec0;
+}
+
+.ai-chat-product-info {
+  flex: 1;
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.ai-chat-product-title {
+  font-size: 12px;
+  font-weight: 600;
+  color: #2d3748;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.ai-chat-product-price {
+  font-size: 11px;
+  font-weight: 700;
+  color: #6366f1;
+}
+
+.ai-chat-product-arrow {
+  flex-shrink: 0;
+  color: #a0aec0;
+  transition: transform 0.2s;
+}
+
+.ai-chat-product-card:hover .ai-chat-product-arrow {
+  transform: translateX(2px);
+  color: #6366f1;
+}
+
+/* ── Typing Indicator ───────────────────────── */
+.ai-chat-typing {
+  display: flex;
+  gap: 4px;
+  align-items: center;
+  padding: 4px 0;
+}
+
+.ai-chat-typing span {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #6366f1, #a855f7);
+  animation: typingBounce 1.4s ease-in-out infinite;
+}
+
+.ai-chat-typing span:nth-child(2) {
+  animation-delay: 0.2s;
+}
+
+.ai-chat-typing span:nth-child(3) {
+  animation-delay: 0.4s;
+}
+
+/* ── Quick Suggestions ──────────────────────── */
+.ai-chat-suggestions {
+  display: flex;
+  gap: 6px;
+  padding: 0 16px 12px;
+  flex-wrap: wrap;
+  flex-shrink: 0;
+}
+
+.ai-chat-suggestion-btn {
+  padding: 6px 14px;
+  font-size: 11px;
+  font-weight: 600;
+  color: #6366f1;
+  background: rgba(99, 102, 241, 0.08);
+  border: 1px solid rgba(99, 102, 241, 0.15);
+  border-radius: 100px;
+  cursor: pointer;
+  transition: all 0.2s;
+  white-space: nowrap;
+}
+
+.ai-chat-suggestion-btn:hover {
+  background: rgba(99, 102, 241, 0.15);
+  border-color: rgba(99, 102, 241, 0.3);
+  transform: translateY(-1px);
+}
+
+/* ── Input Bar ──────────────────────────────── */
+.ai-chat-input-bar {
+  display: flex;
+  gap: 8px;
+  padding: 12px 16px;
+  border-top: 1px solid rgba(0, 0, 0, 0.05);
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(12px);
+  flex-shrink: 0;
+}
+
+.ai-chat-input {
+  flex: 1;
+  padding: 10px 16px;
+  font-size: 13px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  border-radius: 100px;
+  background: rgba(255, 255, 255, 0.8);
+  color: #2d3748;
+  outline: none;
+  transition: all 0.2s;
+}
+
+.ai-chat-input::placeholder {
+  color: #a0aec0;
+}
+
+.ai-chat-input:focus {
+  border-color: rgba(99, 102, 241, 0.4);
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+.ai-chat-send-btn {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: none;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #fff;
+  background: linear-gradient(135deg, #6366f1, #8b5cf6);
+  box-shadow:
+    0 4px 12px rgba(99, 102, 241, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transition: all 0.2s;
+  flex-shrink: 0;
+}
+
+.ai-chat-send-btn:hover:not(:disabled) {
+  transform: scale(1.08);
+  box-shadow:
+    0 6px 16px rgba(99, 102, 241, 0.4),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+}
+
+.ai-chat-send-btn:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+/* ── Responsive ─────────────────────────────── */
+@media (max-width: 480px) {
+  .ai-chat-panel {
+    right: 8px;
+    bottom: 80px;
+    width: calc(100vw - 16px);
+    height: calc(100vh - 100px);
+    border-radius: 20px;
+  }
+
+  .ai-chat-bubble {
+    bottom: 16px;
+    right: 16px;
+    width: 56px;
+    height: 56px;
+  }
+}

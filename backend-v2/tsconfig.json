@@ -14,7 +14,6 @@
     "declaration": true,
     "declarationMap": true,
     "sourceMap": true,
-    "ignoreDeprecations": "5.0",
     "paths": {
       "@domain/*": ["./src/domain/*"],
       "@application/*": ["./src/application/*"],
@@ -22,7 +21,8 @@
       "@presentation/*": ["./src/presentation/*"],
       "@config/*": ["./src/config/*"],
       "@shared/*": ["./src/shared/*"]
-    }
+    },
+    "baseUrl": "."
   },
   "include": ["src/**/*.ts"],
   "exclude": ["node_modules", "dist", "**/*.test.ts"]

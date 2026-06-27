@@ -23,6 +23,7 @@ type Brand = {
 }
 
 const getBrandSlug = (name: string): string => {
+  if (!name) return ""
   const slugMap: Record<string, string> = {
     "Avanti": "avanti",
     "President": "president",
@@ -415,35 +416,39 @@ const AdvancedFilters = ({
           </button>
           {sectionsOpen.brands && (
             <ul className="space-y-1 max-h-72 overflow-y-auto pr-2 custom-scrollbar">
-              {brands.map((brand) => (
-                <li key={brand.name}>
-                  <label className={clx(
-                    "flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer group border",
-                    selectedBrands.includes(brand.name)
-                      ? "bg-blue-50 border-blue-200"
-                      : "border-transparent hover:bg-gray-50"
-                  )}>
-                    <div className="flex items-center gap-3">
-                      <input
-                        type="checkbox"
-                        checked={selectedBrands.includes(brand.name)}
-                        onChange={() => handleBrandToggle(brand.name)}
-                        className="w-4 h-4 bg-white border-gray-300 rounded text-blue-600 focus:ring-blue-500"
-                      />
-                      <BrandLogo brandName={brand.name} />
-                      <span className={clx(
-                        "text-sm transition-colors",
-                        selectedBrands.includes(brand.name) ? "text-blue-600 font-medium" : "text-gray-600 group-hover:text-gray-800"
-                      )}>
-                        {brand.name}
+              {brands.map((brandItem) => {
+                const brand = typeof brandItem === "string" ? { name: brandItem, count: 0 } : brandItem;
+                if (!brand || !brand.name) return null;
+                return (
+                  <li key={brand.name}>
+                    <label className={clx(
+                      "flex items-center justify-between px-3 py-2.5 rounded-xl transition-all cursor-pointer group border",
+                      selectedBrands.includes(brand.name)
+                        ? "bg-blue-50 border-blue-200"
+                        : "border-transparent hover:bg-gray-50"
+                    )}>
+                      <div className="flex items-center gap-3">
+                        <input
+                          type="checkbox"
+                          checked={selectedBrands.includes(brand.name)}
+                          onChange={() => handleBrandToggle(brand.name)}
+                          className="w-4 h-4 bg-white border-gray-300 rounded text-blue-600 focus:ring-blue-500"
+                        />
+                        <BrandLogo brandName={brand.name} />
+                        <span className={clx(
+                          "text-sm transition-colors",
+                          selectedBrands.includes(brand.name) ? "text-blue-600 font-medium" : "text-gray-600 group-hover:text-gray-800"
+                        )}>
+                          {brand.name}
+                        </span>
+                      </div>
+                      <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
+                        {brand.count}
                       </span>
-                    </div>
-                    <span className="text-xs text-gray-400 bg-gray-100 px-2 py-0.5 rounded-full">
-                      {brand.count}
-                    </span>
-                  </label>
-                </li>
-              ))}
+                    </label>
+                  </li>
+                );
+              })}
             </ul>
           )}
         </div>

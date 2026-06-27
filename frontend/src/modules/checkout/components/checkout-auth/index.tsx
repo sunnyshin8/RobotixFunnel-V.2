@@ -65,7 +65,7 @@ const CheckoutAuthPrompt = () => {
           </div>
           <div>
             <h2 className="text-lg font-semibold text-gray-900">Your Details</h2>
-            <p className="text-sm text-gray-500">Sign in is optional. You can also place the order as guest.</p>
+            <p className="text-sm text-gray-500">Sign in to complete your order</p>
           </div>
         </div>
 
@@ -103,7 +103,7 @@ const CheckoutAuthPrompt = () => {
           className="w-full text-center py-2 text-sm text-gray-500 hover:text-gray-600 transition-colors"
           data-testid="continue-as-guest"
         >
-          Continue as guest checkout
+          Continue as guest
         </button>
 
         <div className="mt-3 p-3 bg-blue-50 border border-blue-500/20 rounded-lg">

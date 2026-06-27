@@ -85,21 +85,18 @@ const CategoryMenu = ({ countryCode }: CategoryMenuProps) => {
     >
       {/* Trigger Button */}
       <button
-        suppressHydrationWarning
         className={"h-full px-4 flex items-center gap-2 text-sm font-medium transition-all duration-200 " + (isOpen ? "text-blue-600 bg-blue-50" : "text-clay-text-secondary hover:text-blue-600")}
         onClick={() => setIsOpen(!isOpen)}
       >
-        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24" aria-hidden="true">
+        <svg className="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4 6h16M4 12h16M4 18h16" />
         </svg>
         <span className="hidden medium:inline">Categories</span>
         <svg
-          suppressHydrationWarning
           className={"w-4 h-4 transition-transform duration-200 " + (isOpen ? "rotate-180" : "")}
           fill="none"
           stroke="currentColor"
           viewBox="0 0 24 24"
-          aria-hidden="true"
         >
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
         </svg>

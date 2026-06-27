@@ -71,20 +71,6 @@ const CartDropdown = ({
     }, 0) || 0
 
   const subtotal = liveCart?.subtotal ?? 0
-
-  const getCheckoutStep = (cart?: HttpTypes.StoreCart | null) => {
-    if (!cart?.shipping_address?.address_1 || !cart?.email) {
-      return "address"
-    }
-
-    if ((cart?.shipping_methods?.length ?? 0) === 0) {
-      return "delivery"
-    }
-
-    return "payment"
-  }
-
-  const checkoutStep = getCheckoutStep(liveCart)
   const itemRef = useRef<number>(totalItems || 0)
 
   const timedOpen = () => {
@@ -126,7 +112,6 @@ const CartDropdown = ({
       <Popover className="relative h-full">
         <PopoverButton
           className="h-full"
-          suppressHydrationWarning
           aria-label={`Shopping Cart, ${totalItems} ${totalItems === 1 ? 'item' : 'items'}`}
         >
           <LocalizedClientLink
@@ -262,11 +247,11 @@ const CartDropdown = ({
                       })}
                     </span>
                   </div>
-                  <LocalizedClientLink href={`/checkout?step=${checkoutStep}`} passHref>
+                  <LocalizedClientLink href="/cart" passHref>
                     <button
                       className="w-full py-4 bg-gradient-to-r from-blue-600 to-purple-600 hover:from-blue-700 hover:to-purple-700 text-white font-bold uppercase tracking-wider text-xs rounded-2xl transition-all duration-300 shadow-lg hover:shadow-xl hover:-translate-y-0.5 active:scale-95"
                       data-testid="go-to-cart-button"
-                      aria-label="Proceed to checkout"
+                      aria-label="View full shopping cart"
                     >
                       Secure Checkout
                     </button>

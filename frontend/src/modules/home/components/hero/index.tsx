@@ -1,10 +1,7 @@
 import { Heading } from "@/components/ui"
 import LocalizedClientLink from "@modules/common/components/localized-client-link"
-import { getWarehouseURL } from "@lib/util/env"
 
 const Hero = () => {
-  const warehouseURL = getWarehouseURL()
-
   return (
     <div className="relative w-full overflow-hidden bg-clay-bg min-h-[90vh] flex items-center">
       {/* Soft Background Shapes */}
@@ -53,7 +50,7 @@ const Hero = () => {
                 </button>
               </LocalizedClientLink>
 
-              <a href={warehouseURL} target="_blank" rel="noopener noreferrer">
+              <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer">
                 <button
                   className="btn-secondary flex items-center justify-center gap-3 w-full small:w-auto text-lg text-clay-text-primary"
                   aria-label="Watch robots in action"
@@ -120,7 +117,7 @@ const Hero = () => {
               </div>
 
               {/* Action */}
-              <a href={warehouseURL} target="_blank" rel="noopener noreferrer" className="block">
+              <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" className="block">
                 <button className="w-full py-4 bg-clay-bg rounded-xl text-clay-text-primary font-bold shadow-clay-button hover:shadow-clay-button-active transition-all flex items-center justify-center gap-2">
                   <span>Enter Simulation</span>
                   <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M14 5l7 7m0 0l-7 7m7-7H3" /></svg>

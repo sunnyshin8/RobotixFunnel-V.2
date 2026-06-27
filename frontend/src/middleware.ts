@@ -136,6 +136,7 @@ export async function middleware(request: NextRequest) {
     return NextResponse.next()
   }
 
+
   let redirectUrl = request.nextUrl.href
 
   let response = NextResponse.redirect(redirectUrl, 307)

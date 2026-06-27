@@ -1,5 +1,6 @@
-import type { FastifyInstance } from "fastify";
-import { db } from "../../../infrastructure/database/connection";
+import type { FastifyInstance, FastifyRequest } from "fastify";
+import type { Container } from "../../../container.js";
+import { db } from "../../../infrastructure/database/connection.js";
 import {
   carts,
   cartItems,
@@ -11,7 +12,7 @@ import {
   orders,
   orderItems,
   promotions,
-} from "../../../infrastructure/database/schema/index";
+} from "../../../infrastructure/database/schema/index.js";
 import { eq, and, sql } from "drizzle-orm";
 import { nanoid } from "nanoid";
 
@@ -27,7 +28,7 @@ async function getFullCart(cartId: string) {
 
   // Get variant details for each item
   const enrichedItems = await Promise.all(
-    items.map(async (item: any) => {
+    items.map(async (item) => {
       const [variant] = await db
         .select()
         .from(productVariants)
@@ -130,7 +131,7 @@ async function getFullCart(cartId: string) {
         status: pc.status,
         amount: pc.amount,
         currency_code: pc.currencyCode,
-        payment_sessions: sessions.map((s: any) => ({
+        payment_sessions: sessions.map((s) => ({
           id: s.id,
           provider_id: s.providerId,
           status: s.status,
@@ -171,7 +172,7 @@ async function getFullCart(cartId: string) {
 
 async function recalculateCart(cartId: string) {
   const items = await db.select().from(cartItems).where(eq(cartItems.cartId, cartId));
-  const subtotal = items.reduce((sum: any, item: any) => sum + item.unitPrice * item.quantity, 0);
+  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
 
   const [cart] = await db.select().from(carts).where(eq(carts.id, cartId)).limit(1);
   const shippingTotal = cart?.shippingTotal ?? 0;
@@ -187,7 +188,7 @@ async function recalculateCart(cartId: string) {
 
 export async function cartRoutes(
   fastify: FastifyInstance,
-  _opts: { container: unknown }
+  opts: { container: Container }
 ) {
   // POST /store/carts — Create a new cart
   fastify.post("/carts", async (request) => {
@@ -360,37 +361,12 @@ export async function cartRoutes(
     const { id } = request.params as { id: string };
     const body = request.body as { option_id: string };
 
-    const [cartRecord] = await db
-      .select()
-      .from(carts)
-      .where(eq(carts.id, id))
-      .limit(1);
-
-    if (!cartRecord) return reply.status(404).send({ message: "Cart not found" });
-
-    let [option] = await db
+    const [option] = await db
       .select()
       .from(shippingOptions)
       .where(eq(shippingOptions.id, body.option_id))
       .limit(1);
-
-    // Frontend can send stale/legacy option ids; fall back to the first valid
-    // option for the cart region instead of failing checkout with 404.
-    if (!option) {
-      ;[option] = await db
-        .select()
-        .from(shippingOptions)
-        .where(eq(shippingOptions.regionId, cartRecord.regionId))
-        .limit(1);
-    }
-
-    if (!option) {
-      ;[option] = await db.select().from(shippingOptions).limit(1);
-    }
-
-    if (!option) {
-      return reply.status(404).send({ message: "Shipping option not found" });
-    }
+    if (!option) return reply.status(404).send({ message: "Shipping option not found" });
 
     await db
       .update(carts)
@@ -402,8 +378,8 @@ export async function cartRoutes(
       .where(eq(carts.id, id));
 
     await recalculateCart(id);
-    const updatedCart = await getFullCart(id);
-    return { cart: updatedCart };
+    const cart = await getFullCart(id);
+    return { cart };
   });
 
   // POST /store/carts/:id/complete — Complete cart (place order)
@@ -499,7 +475,7 @@ export async function cartRoutes(
         shipping_total: order.shippingTotal,
         tax_total: order.taxTotal,
         total: order.total,
-        items: oItems.map((i: any) => ({
+        items: oItems.map((i) => ({
           id: i.id,
           order_id: i.orderId,
           product_id: i.productId,

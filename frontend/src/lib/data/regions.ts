@@ -13,8 +13,8 @@ export const listRegions = async () => {
   return sdk.client
     .fetch<{ regions: HttpTypes.StoreRegion[] }>(`/store/regions`, {
       method: "GET",
-      next: { revalidate: 60 }, // Revalidate every 60 seconds
-      cache: "default",
+      next,
+      cache: "force-cache",
     })
     .then(({ regions }) => regions)
     .catch(apiError)

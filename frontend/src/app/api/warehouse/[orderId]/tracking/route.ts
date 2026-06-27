@@ -1,7 +1,6 @@
 import { NextResponse } from "next/server"
-import { getWarehouseURL } from "@lib/util/env"
 
-const WAREHOUSE_URL = process.env.WAREHOUSE_ORCHESTRATOR_URL || getWarehouseURL()
+const WAREHOUSE_URL = process.env.WAREHOUSE_ORCHESTRATOR_URL || "http://localhost:4000"
 
 export async function GET(
   _request: Request,

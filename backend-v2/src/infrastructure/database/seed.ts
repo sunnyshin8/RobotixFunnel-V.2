@@ -396,21 +396,23 @@ async function seed() {
 
     // Categories — resolve IDs by handle
     const catHandles = ["electronics", "home-garden", "sensors", "leds", "neopixels"];
-    const catDefaults: Record<string, { id: string; name: string; description: string }> = {
+    const catDefaults: Record<string, { id: string; name: string; description: string; parentHandle?: string }> = {
         "electronics":  { id: "cat_electronics",  name: "Electronics",  description: "Microcontrollers, dev boards, modules and components" },
         "home-garden":  { id: "cat_home_garden",  name: "Home & Garden", description: "Smart home and garden automation" },
-        "sensors":      { id: "cat_sensors",      name: "Sensors",       description: "Environmental, motion, chemical and specialty sensors" },
-        "leds":         { id: "cat_leds",         name: "LEDs",          description: "LED components, strips and lighting" },
-        "neopixels":    { id: "cat_neopixels",    name: "NeoPixels",     description: "Addressable WS2812B / APA102 NeoPixel products" },
+        "sensors":      { id: "cat_sensors",      name: "Sensors",       description: "Environmental, motion, chemical and specialty sensors", parentHandle: "electronics" },
+        "leds":         { id: "cat_leds",         name: "LEDs",          description: "LED components, strips and lighting", parentHandle: "electronics" },
+        "neopixels":    { id: "cat_neopixels",    name: "NeoPixels",     description: "Addressable WS2812B / APA102 NeoPixel products", parentHandle: "electronics" },
     };
     const catIdMap: Record<string, string> = {};
     for (const handle of catHandles) {
         const def = catDefaults[handle];
+        const parentId = def.parentHandle ? catIdMap[def.parentHandle] : null;
         const rows = await db.select({ id: categories.id }).from(categories).where(eq(categories.handle, handle)).limit(1);
         if (rows.length > 0) {
             catIdMap[handle] = rows[0].id;
+            await db.update(categories).set({ parentId: parentId || null }).where(eq(categories.id, rows[0].id));
         } else {
-            await db.insert(categories).values({ id: def.id, name: def.name, handle, isActive: true, description: def.description }).onConflictDoNothing();
+            await db.insert(categories).values({ id: def.id, name: def.name, handle, isActive: true, description: def.description, parentId: parentId || null }).onConflictDoNothing();
             catIdMap[handle] = def.id;
         }
     }

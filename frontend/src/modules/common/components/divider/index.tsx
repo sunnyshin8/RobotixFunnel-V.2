@@ -1,9 +1,9 @@
 import { clx } from "@/components/ui"
 
-type DividerProps = {
-  className?: string
-}
+const Divider = ({ className }: { className?: string }) => (
+  <div
+    className={clx("h-px w-full border-b border-gray-200 mt-1", className)}
+  />
+)
 
-export default function Divider({ className }: DividerProps) {
-  return <hr className={clx("border-0 border-t border-gray-200", className)} />
-}
+export default Divider

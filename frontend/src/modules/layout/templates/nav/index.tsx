@@ -9,7 +9,6 @@ import CartButton from "@modules/layout/components/cart-button"
 import SideMenu from "@modules/layout/components/side-menu"
 import HeaderSearch from "@modules/layout/components/header-search"
 import CategoryMenu from "@modules/layout/components/category-menu"
-import { getWarehouseURL } from "@lib/util/env"
 
 export default async function Nav() {
   let regions: StoreRegion[] = []
@@ -25,17 +24,12 @@ export default async function Nav() {
     regions = _regions || []
     locales = _locales || []
     currentLocale = _currentLocale
-    console.log("✅ Nav: Regions loaded successfully", { count: regions?.length, regions })
   } catch (e) {
     // Backend unreachable — use defaults so the page still renders
-    console.error("❌ Nav: Failed to fetch data from backend", {
-      error: e instanceof Error ? e.message : String(e),
-      backend_url: process.env.NEXT_PUBLIC_BACKEND_URL
-    })
+    console.warn("Nav: Failed to fetch data from backend, using defaults")
   }
 
   const countryCode = regions?.[0]?.countries?.[0]?.iso_2 || "ro"
-  const warehouseURL = getWarehouseURL()
 
   return (
     <div className="relative z-[60]">
@@ -50,7 +44,7 @@ export default async function Nav() {
             <span className="font-medium">Premium European Logistics</span>
           </div>
           <div className="flex items-center gap-6">
-            <a href={warehouseURL} target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:text-blue-700 transition-all duration-300 font-bold">
+            <a href="http://localhost:4000" target="_blank" rel="noopener noreferrer" className="flex items-center gap-1.5 text-blue-600 hover:text-blue-700 transition-all duration-300 font-bold">
               <span className="w-1.5 h-1.5 bg-blue-500 rounded-full animate-pulse"></span>
               LIVE CONSOLE
             </a>

@@ -8,7 +8,6 @@ import useToggleState from "@lib/hooks/use-toggle-state"
 import CountrySelect from "@modules/checkout/components/country-select"
 import Input from "@modules/common/components/input"
 import Modal from "@modules/common/components/modal"
-// Removed invalid import
 import { SubmitButton } from "@modules/checkout/components/submit-button"
 import { HttpTypes } from "@/types/types-compat"
 import {
@@ -115,7 +114,7 @@ const EditAddress: React.FC<EditAddressProps> = ({
             onClick={removeAddress}
             data-testid="address-delete-button"
           >
-            {removing ? <Loader2 /> : <Trash2 />}
+            {removing ? <Loader2 className="animate-spin" /> : <Trash2 />}
             Delete
           </button>
         </div>

@@ -1,18 +1,13 @@
-"use client"
-
-type ErrorMessageProps = {
-  error?: string | null
-  "data-testid"?: string
-}
-
-export default function ErrorMessage({ error, "data-testid": dataTestId }: ErrorMessageProps) {
+const ErrorMessage = ({ error, 'data-testid': dataTestid }: { error?: string | null, 'data-testid'?: string }) => {
   if (!error) {
     return null
   }
 
   return (
-    <p className="mt-2 text-sm text-red-600" data-testid={dataTestId}>
-      {error}
-    </p>
+    <div className="pt-2 text-rose-500 text-small-regular" data-testid={dataTestid}>
+      <span>{error}</span>
+    </div>
   )
 }
+
+export default ErrorMessage

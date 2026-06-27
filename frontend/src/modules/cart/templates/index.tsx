@@ -37,7 +37,7 @@ const CartTemplate = ({
             </div>
             <div className="relative">
               <div className="flex flex-col gap-y-8 sticky top-24">
-                {cart && (
+                {cart && cart.region && (
                   <div className="bg-white border border-gray-200 rounded-2xl p-6">
                     <Summary cart={cart as any} />
                   </div>

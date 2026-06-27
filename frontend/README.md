@@ -81,7 +81,6 @@ Create a `.env.local` file:
 
 ```env
 NEXT_PUBLIC_BACKEND_URL=http://localhost:9000
-NEXT_PUBLIC_WAREHOUSE_URL=http://localhost:4000
 NEXT_PUBLIC_DEFAULT_REGION=ro
 
 # Stripe

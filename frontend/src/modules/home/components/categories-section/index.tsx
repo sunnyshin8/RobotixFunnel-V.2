@@ -57,13 +57,13 @@ const CATEGORIES = [
 
 const CategoriesSection = () => {
   return (
-    <section className="py-8 bg-gray-50" suppressHydrationWarning>
+    <section className="py-8 bg-gray-50">
       <div className="content-container">
         {/* Header */}
         <div className="flex items-center justify-between mb-6">
           <div className="flex items-center gap-3">
             <span className="w-2 h-2 bg-accent-500 rounded-full"></span>
-            <h2 className="text-xl font-bold text-white">Product Categories</h2>
+            <h2 className="text-xl font-bold text-gray-900">Product Categories</h2>
           </div>
           <LocalizedClientLink 
             href="/categories"
@@ -96,7 +96,7 @@ const CategoriesSection = () => {
                 </div>
                 {/* Label */}
                 <div className="p-3 text-center">
-                  <span className="text-sm font-medium text-white group-hover:text-blue-600 transition-colors">
+                  <span className="text-sm font-medium text-gray-800 group-hover:text-blue-600 transition-colors">
                     {category.name}
                   </span>
                 </div>

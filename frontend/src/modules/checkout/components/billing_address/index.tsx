@@ -3,13 +3,7 @@ import Input from "@modules/common/components/input"
 import React, { useState } from "react"
 import CountrySelect from "../country-select"
 
-const BillingAddress = ({
-  cart,
-  regions,
-}: {
-  cart: HttpTypes.StoreCart | null
-  regions: HttpTypes.StoreRegion[]
-}) => {
+const BillingAddress = ({ cart }: { cart: HttpTypes.StoreCart | null }) => {
   const [formData, setFormData] = useState<any>({
     "billing_address.first_name": cart?.billing_address?.first_name || "",
     "billing_address.last_name": cart?.billing_address?.last_name || "",
@@ -91,7 +85,6 @@ const BillingAddress = ({
           name="billing_address.country_code"
           autoComplete="country"
           region={cart?.region}
-          regions={regions}
           value={formData["billing_address.country_code"]}
           onChange={handleChange}
           required
